@@ -1,0 +1,270 @@
+:root {
+  /* Colores */
+  --color-principal: #8B0000;
+  --color-secundario: #FFD700;
+  --color-fondo: #F5F5DC;
+  --color-texto: #333;
+  --color-sombra: rgba(0,0,0,0.2);
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  margin: 0;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  line-height: 1.6;
+  padding-top: 60px;
+}
+
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background-color: var(--color-principal);
+  z-index: 1000;
+  padding: 1rem 0;
+  text-align: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+  transition: all 0.3s ease;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+}
+
+nav a {
+  color: var(--color-secundario);
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.2rem;
+  transition: color 0.3s ease;
+}
+
+nav a:hover {
+  color: #fff;
+}
+
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  border-bottom: 20px solid var(--color-principal);
+}
+
+.hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero .overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(139, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero h1 {
+  color: var(--color-secundario);
+  font-size: 4rem;
+  text-shadow: 2px 2px 8px #000;
+  text-align: center;
+}
+
+.intro {
+  background-color: #fff5e6;
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+
+.intro-contenido {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.intro h2 {
+  font-size: 2.2rem;
+  color: var(--color-principal);
+  margin-bottom: 1rem;
+}
+
+.intro p {
+  font-size: 1.2rem;
+  color: var(--color-texto);
+  line-height: 1.8;
+}
+
+.separador {
+  border: none;
+  height: 20px;
+  background-color: var(--color-principal);
+  margin: 2rem auto;
+  width: 100%;
+}
+
+main {
+  max-width: 1000px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.section {
+  background-color: #fff;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.section h2 {
+  color: var(--color-principal);
+  border-bottom: 2px solid var(--color-secundario);
+  padding-bottom: 0.5rem;
+  margin-top: 0;
+}
+
+.section-image {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+footer {
+  background-color: var(--color-principal);
+  color: var(--color-secundario);
+  text-align: center;
+  padding: 1rem 0;
+  margin-top: 2rem;
+}
+
+/* Diseño de columnas */
+.fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+}
+
+.fila.invertida {
+  flex-direction: row-reverse;
+}
+
+.texto, .imagen {
+  flex: 1;
+  min-width: 280px;
+}
+
+.imagen img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+}
+
+/* Scroll suave */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Ventana emergente de publicidad */
+.popup-publicidad {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 220px;
+  background-color: #fff0f0;
+  border: 3px solid var(--color-secundario);
+  box-shadow: 0 0 10px rgba(0,0,0,0.4);
+  padding: 1rem;
+  z-index: 9999;
+  display: none;
+  animation: fadeIn 0.5s ease;
+}
+
+.popup-publicidad h4 {
+  color: var(--color-principal);
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.popup-publicidad img {
+  width: 100%;
+  border: 2px solid white;
+  margin-bottom: 0.5rem;
+}
+
+.popup-publicidad .cerrar {
+  position: absolute;
+  top: 4px;
+  right: 8px;
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  color: var(--color-principal);
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.dorado {
+  color: var(--color-secundario);
+  font-weight: bold;
+}
+
+p strong {
+  color: var(--color-principal);
+}
+
+/* ----------- Responsive Design ----------- */
+@media (max-width: 600px) {
+  .fila {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero h1 {
+    font-size: 2.5rem;
+    padding: 1rem;
+  }
+
+  nav ul {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .section, .intro, main {
+    padding: 1.5rem 1rem;
+  }
+
+  .texto, .imagen {
+    min-width: 100%;
+  }
+
+  .hero {
+    height: 70vh;
+  }
+
+  .popup-publicidad {
+    width: 90%;
+    right: 5%;
+    bottom: 10px;
+  }
+}
